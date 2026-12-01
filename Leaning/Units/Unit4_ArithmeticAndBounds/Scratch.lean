@@ -68,14 +68,14 @@ noncomputable def constprod (x r0 r1 : NNReal) : NNReal :=
 -- This is a helper you will reuse in the next three proofs.
 -- Hint: `linarith` closes linear arithmetic over NNReal directly.
 lemma denom_pos (x r0 : NNReal) (hr0 : 0 < r0) : 0 < r0 + x := by
-  simp[hr0]
+  sorry
 
 -- Exercise 2.
 -- constprod output is positive whenever r1 is positive and r0 is positive.
 -- Hint: `div_pos` takes two positivity proofs.
 lemma constprod_pos (x r0 r1 : NNReal) (hr0 : 0 < r0) (hr1 : 0 < r1) :
     0 < constprod x r0 r1 := by
-  simp[constprod, hr0, hr1]
+  sorry
 
 -- Exercise 3.
 -- **Output bound**: the amount received never exceeds the reserve.
@@ -88,12 +88,7 @@ lemma constprod_pos (x r0 r1 : NNReal) (hr0 : 0 < r0) (hr1 : 0 < r1) :
 --   < r1                       [div_lt_iff₀, then nlinarith with mul_pos hr1 hr0]
 theorem constprod_outputbound (x r0 r1 : NNReal) (hx : 0 < x) (hr0 : 0 < r0) (hr1 : 0 < r1) :
     x * constprod x r0 r1 < r1 := by
-    simp[constprod]
-    have hden : 0 < r0 + x := denom_pos x r0 hr0
-    have hx_nonneg : 0 <= x := le_of_lt hx
-    rw [← mul_div_assoc]
-    rw [div_lt_iff₀ hden]
-    nlinarith[hx_nonneg, hr0, hr1]
+  sorry
 
 -- Exercise 4.
 -- **Strict monotonicity**: a larger trade gets a worse exchange rate.
@@ -106,12 +101,7 @@ theorem constprod_outputbound (x r0 r1 : NNReal) (hx : 0 < x) (hr0 : 0 < r0) (hr
 theorem constprod_strictmono
     (x y r0 r1 : NNReal) (hxy : x ≤ y) (hr0 : 0 < r0) :
     constprod y r0 r1 ≤ constprod x r0 r1 := by
-  simp[constprod]
-  have hr1 : 0 <= r1 := by positivity
-  have hc : 0 < r0 + x := denom_pos x r0 hr0
-  have hden : r0 + x <= r0 + y := by linarith
-  -- r1 / (r0 + y) ≤ r1 / (r0 + x)
-  simp[div_le_div_of_nonneg_left hr1 hc hden]
+  sorry
 
 -- Exercise 5.
 -- **Homogeneity**: scaling all inputs by the same positive factor leaves the
@@ -124,9 +114,7 @@ theorem constprod_strictmono
 -- Hint: unfold constprod, `rw [← mul_add]`, then `field_simp [ha.ne']`.
 theorem constprod_homogeneous (x r0 r1 a : NNReal) (ha : 0 < a) :
     constprod (a * x) (a * r0) (a * r1) = constprod x r0 r1 := by
-  simp[constprod]
-  rw [← mul_add]
-  field_simp
+  sorry
 
 /-!
 ### Session 14 stretch: why PReal
@@ -206,36 +194,35 @@ the three NNReal constprod facts.
 -- Exercise 1.
 -- Define positive multiplication.
 -- Goal: the product of two positive values is positive.
-def PReal.mul (x y : ℝ>0) : ℝ>0 :=
-  ⟨x.val * y.val, mul_pos x.prop y.prop⟩
+def PReal.mul (x y : ℝ>0) : ℝ>0 := by
+  sorry
 
 -- Exercise 2.
 -- Define positive division.
 -- Goal: a positive numerator divided by a positive denominator is positive.
-noncomputable def PReal.div (x y : ℝ>0) : ℝ>0 :=
-  ⟨x.val / y.val, div_pos x.prop y.prop⟩
+noncomputable def PReal.div (x y : ℝ>0) : ℝ>0 := by
+  sorry
 
 -- Exercise 3.
 -- Wrap the NNReal constprod function as a strictly-positive function.
 -- Notice: this definition should not need a separate positivity hypothesis;
 -- positivity comes from the PReal arguments.
-noncomputable def PReal.constprod (x r0 r1 : ℝ>0) : ℝ>0 :=
-  r1.div (r0.add x)
+noncomputable def PReal.constprod (x r0 r1 : ℝ>0) : ℝ>0 := by
+  sorry
 
 -- Exercise 4.
 -- Projection sanity check: the `.val` of the wrapper is the old NNReal function.
 theorem PReal.constprod_val (x r0 r1 : ℝ>0) :
     (PReal.constprod x r0 r1).val =
       Unit4.Arithmetic.constprod x.val r0.val r1.val := by
-  simp[constprod, div, add, Arithmetic.constprod]
+  sorry
 
 -- Exercise 5.
 -- Lift outputbound to the PReal API.
 -- The statement has no explicit `hx`, `hr0`, or `hr1`; find them on the inputs.
 theorem PReal.constprod_outputbound (x r0 r1 : ℝ>0) :
     x.val * (PReal.constprod x r0 r1).val < r1.val := by
-  simp[constprod, div, add]
-  exact Arithmetic.constprod_outputbound x r0 r1 x.prop r0.prop r1.prop
+  sorry
 
 -- Exercise 6.
 -- Lift strictmono to the PReal API.
@@ -243,7 +230,7 @@ theorem PReal.constprod_outputbound (x r0 r1 : ℝ>0) :
 theorem PReal.constprod_strictmono
     (x y r0 r1 : ℝ>0) (hxy : x.val ≤ y.val) :
     (PReal.constprod y r0 r1).val ≤ (PReal.constprod x r0 r1).val := by
-  simp[PReal.constprod_val, Arithmetic.constprod_strictmono x y r0 r1 hxy r0.prop]
+  sorry
 
 -- Exercise 7.
 -- Lift homogeneity to the PReal API using `PReal.mul`.
@@ -252,7 +239,6 @@ theorem PReal.constprod_strictmono
 theorem PReal.constprod_homogeneous (x r0 r1 a : ℝ>0) :
     (PReal.constprod (PReal.mul a x) (PReal.mul a r0) (PReal.mul a r1)).val =
       (PReal.constprod x r0 r1).val := by
-  simp[constprod, mul, add, div]
-  exact Arithmetic.constprod_homogeneous x r0 r1 a a.prop
+  sorry
 
 end Unit4.Arithmetic

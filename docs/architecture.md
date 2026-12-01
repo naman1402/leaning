@@ -16,7 +16,10 @@ The architecture is intentionally split:
 - `Leaning/Basic.lean`: live global scratch/reference surface
 - `Leaning/Units/*/Core.lean`: curated unit artifact
 - `Leaning/Units/*/Scratch.lean`: unit-local experimentation
-- `Leaning/Appendix/BasicHistory.lean`: preserved historical snapshot
+- reference solutions: not kept in the working tree. The original author's
+  solved Units 0–5 live in the upstream repo `Suryansh-23/leaning` and in this
+  fork's history at commit `7eb8492`. Consult them only after the learner has
+  attempted an exercise.
 
 ## Checkpointing Model
 
