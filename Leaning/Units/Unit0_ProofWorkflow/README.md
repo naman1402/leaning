@@ -5,13 +5,13 @@ Purpose:
 - use tiny models and guarded transitions
 - establish the active tutoring style before larger protocol artifacts
 
-Current migration target:
-- early `Position` / `safe` / `deposit` / `repay` / `borrowIfSafe` material from `Basic.lean`
+Where the work happens:
+- worked examples and Sessions 1–2 in `Leaning/Basic.lean`
+  (`Position` / `safe` / `deposit` / `repay` / `borrowIfSafe`)
 
 Current curated status:
-- `Core.lean` now provides a namespaced curated mirror of the early local
-  state-transition material
-- `Basic.lean` remains the live scratch/reference source
+- `Core.lean` is an empty stub; it is populated from `Basic.lean` when the
+  unit is closed out
 
 What this unit should teach:
 - how to read goals and hypotheses in Infoview

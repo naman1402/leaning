@@ -1,4 +1,17 @@
--- set_option diagnostics true
+/-!
+# Units 0–1 live exercise sheet
+
+This file is the working surface for Unit 0 (proof workflow) and Unit 1
+(traces and summaries).
+
+- The first block is a set of worked examples. Read them with the Infoview
+  open; they are reference material, not exercises.
+- Sessions 1–5 are exercises. Every `sorry` is yours to replace.
+- Where a definition is the exercise, the comment above it states what it must
+  do and the theorems after it pin down the exact behaviour.
+-/
+
+/-! ## Worked examples -/
 
 structure Position where
   collateral : Nat
@@ -67,131 +80,134 @@ theorem total_collateral_append (xs ys : List Position) :
   | cons x xs ih => simp[total_collateral, ih, Nat.add_assoc]
 
 
--- session #1
--- 1
-def repay (p: Position) (amount: Nat): Position :=
-  { p with debt := p.debt - amount }
+/-! ## Session 1: repay -/
 
---2
+-- 1
+-- Define: reduce the debt by `amount`, leaving collateral unchanged.
+-- `Nat` subtraction truncates at zero, so over-repaying is harmless.
+def repay (p: Position) (amount: Nat): Position := by
+  sorry
+
+-- 2
 theorem repay_does_not_change_collateral (p: Position) (amount: Nat):
   (repay p amount).collateral = p.collateral := by
-  rfl
+  sorry
 
 theorem repay_debt (p: Position) (amount: Nat):
   (repay p amount).debt = p.debt - amount := by
-  rfl
+  sorry
 
 -- 3
 theorem repay_monotonicity (p: Position) (amount: Nat):
   (repay p amount).debt <= p.debt := by
-  simp[repay]
+  sorry
 
---4
+-- 4
 theorem repay_safe (p: Position) (amount: Nat):
   safe p -> safe (repay p amount) := by
-  simp_all[safe, repay, Nat.le_add_right_of_le]
+  sorry
 
--- theorem repay_safe (p : Position) (amount : Nat) :
---   safe p -> safe (repay p amount) := by
---   intro hSafe
---   dsimp [safe, repay] at hSafe ⊢
---   exact Nat.le_trans (Nat.sub_le _ _) hSafe
-
---5
+-- 5
 theorem repayAll_debt (p : Position) :
   (repayAll p).debt = 0 := by
-  simp[repayAll]
+  sorry
 
 theorem repayAll_collateral (p : Position) :
   (repayAll p).collateral = p.collateral := by
-  simp[repayAll]
+  sorry
 
 theorem repayAll_idempotent (p : Position) :
   repayAll (repayAll p) = repayAll p := by
-  simp![repayAll]
+  sorry
 
 
--- session #2
-def borrow (p : Position) (amount : Nat) : Position :=
-  { p with debt := p.debt + amount }
+/-! ## Session 2: borrow and guarded transitions -/
 
---1
+-- 1
+-- Define: increase the debt by `amount`, leaving collateral unchanged.
+def borrow (p : Position) (amount : Nat) : Position := by
+  sorry
+
 theorem borrow_does_not_change_collateral (p: Position) (amount: Nat):
   (borrow p amount).collateral = p.collateral := by
-  rfl
+  sorry
 
+-- 2
 theorem borrow_increases_debt (p: Position) (amount: Nat):
   p.debt <= (borrow p amount).debt := by
-  simp[borrow]
+  sorry
 
---3
+-- 3
 theorem borrow_is_safe (p: Position) (amount: Nat):
   safe p /\ p.debt + amount <= p.collateral -> safe (borrow p amount) := by
-  simp[safe, borrow]
+  sorry
 
---4
--- def p := { collateral := 100, debt := 60 : Position}
--- #eval safe p /\ borrow p 50 -> !(safe (borrow p 50))
+-- 4
+-- Unguarded borrowing can break safety: exhibit a safe position and an amount
+-- for which the position after `borrow` is no longer safe.
+theorem borrow_can_break_safety :
+  ∃ (p : Position) (amount : Nat), safe p /\ ¬ safe (borrow p amount) := by
+  sorry
 
---5
-def borrowIfSafe (p: Position) (amount: Nat) : Position :=
-  if p.debt + amount <= p.collateral then borrow p amount else p
+-- 5
+-- Define: borrow only when the resulting debt is still covered by collateral;
+-- otherwise return the position unchanged.
+def borrowIfSafe (p: Position) (amount: Nat) : Position := by
+  sorry
 
 theorem borrowIfSafe_is_safe (p: Position) (amount: Nat):
   safe p -> safe (borrowIfSafe p amount) := by
-  intro hSafe
-  by_cases h : p.debt + amount <= p.collateral
-  . simp[borrowIfSafe, h, borrow, safe]
-  . simp[borrowIfSafe, h]
-    exact hSafe
+  sorry
 
 
--- session #3
+/-! ## Session 3: aggregates over lists of positions -/
+
 -- 1
-def total_debt : List Position -> Nat
-  | [] => 0
-  | p :: ps => p.debt + total_debt (ps)
+-- Define: the sum of debts over a list of positions.
+def total_debt : List Position -> Nat := by
+  sorry
 
 theorem total_debt_empty_list_zero:
   total_debt [] = 0 := by
-  simp[total_debt]
+  sorry
 
 theorem total_debt_recursive (p: Position) (ps: List Position):
   total_debt (p :: ps) = p.debt + total_debt ps := by
-  simp[total_debt]
+  sorry
 
---2
+-- 2
 theorem total_debt_append (xs ys : List Position) :
-  total_debt (xs ++ ys) = total_debt xs + total_debt ys := by induction xs with
-  | nil => simp[total_debt]
-  | cons _ _ ih => simp[total_debt, ih, Nat.add_assoc]
+  total_debt (xs ++ ys) = total_debt xs + total_debt ys := by
+  sorry
 
---3
-def portfolioSafe (ps : List Position) : Prop :=
-  total_debt ps <= total_collateral ps
+-- 3
+-- Define: a portfolio is safe when its total debt is covered by its total
+-- collateral.
+def portfolioSafe (ps : List Position) : Prop := by
+  sorry
 
 theorem portfolioSafe_nil : portfolioSafe [] := by
-  simp[portfolioSafe, total_debt, total_collateral]
+  sorry
 
---4
+-- 4
 theorem portfolioSafe_of_two_safe
   (p1 p2 : Position) :
   safe p1 -> safe p2 -> portfolioSafe [p1, p2] := by
-  intro h1 h2
-  dsimp[safe, portfolioSafe, total_debt, total_collateral] at h1 h2 |-
-  exact Nat.add_le_add h1 h2
+  sorry
 
---5
-def depositAll (ps : List Position) (amount : Nat) : List Position :=
-  ps.map (deposit . amount)
+-- 5
+-- Define: deposit `amount` into every position of the list.
+def depositAll (ps : List Position) (amount : Nat) : List Position := by
+  sorry
 
 theorem total_debt_depositAll (ps : List Position) (amount : Nat) :
-  total_debt (depositAll ps amount) = total_debt ps := by induction ps with
-    | nil => simp[depositAll]
-    | cons p ps ih => simp_all[total_debt, depositAll, deposit]
+  total_debt (depositAll ps amount) = total_debt ps := by
+  sorry
 
--- sesh#4
---1
+
+/-! ## Session 4: events and traces -/
+
+-- 1
 inductive Event where
   | deposit : Nat -> Event
   | repay : Nat -> Event
@@ -199,201 +215,98 @@ inductive Event where
 
 #check Event.deposit
 
---2
-def applyEvent (p : Position): Event -> Position :=
-  fun e: Event =>
-    match e with
-    | .deposit x => deposit p x
-    | .repay x => repay p x
-    | .borrow x => borrow p x
+-- 2
+-- Define: apply one event to a position using `deposit`, `repay`, `borrow`.
+def applyEvent (p : Position): Event -> Position := by
+  sorry
 
---3
-def applyEvents (p : Position) : List Event -> Position
-  | [] => p
-  | e :: es => applyEvents (applyEvent p e) es
+-- 3
+-- Define: apply a list of events left to right, starting from `p`.
+def applyEvents (p : Position) : List Event -> Position := by
+  sorry
 
---4
+-- 4
 theorem applying_no_event_changes_nothing (p: Position):
   applyEvents p [] = p := by
-  simp[applyEvents]
+  sorry
 
 theorem applying_singleton_event (p: Position) (e: Event):
   applyEvents p [e] = applyEvent p e := by
-  simp[applyEvent, applyEvents]
+  sorry
 
 theorem applyEvents_append (p : Position) (xs ys : List Event) :
-  applyEvents p (xs ++ ys) = applyEvents (applyEvents p xs) ys := by induction xs generalizing p with
-  | nil => simp[applyEvents]
-  | cons x xs ih => simp[applyEvents, ih]
+  applyEvents p (xs ++ ys) = applyEvents (applyEvents p xs) ys := by
+  sorry
 
---5
-def isBorrowFree : Event -> Prop :=
-  fun e: Event => match e with
-    | .borrow _ => False
-    | _ => True
+-- 5
+-- Define: an event is borrow-free when it is not a `borrow`.
+def isBorrowFree : Event -> Prop := by
+  sorry
 
-def areBorrowFree : List Event -> Prop :=
-  fun es: List Event => match es with
-    | .nil => True
-    | e :: es => isBorrowFree e /\ areBorrowFree es
+-- Define: a trace is borrow-free when every event in it is borrow-free.
+def areBorrowFree : List Event -> Prop := by
+  sorry
 
---6
+-- 6
 theorem deposit_safe (p : Position) (amount : Nat) :
   safe p -> safe (deposit p amount) := by
-  intro h1
-  dsimp[safe, deposit] at h1 |-
-  exact Nat.le_add_right_of_le h1
-
+  sorry
 
 theorem safe_and_no_borrows_remains_safe (p: Position) (trace: List Event):
   safe p -> areBorrowFree trace -> safe (applyEvents p trace) := by
-  -- `p` changes after the head event, so keep it generalized in the IH.
-  induction trace generalizing p with
-  | nil =>
-    -- Empty trace does nothing.
-    simp [safe, areBorrowFree, applyEvents]
-  | cons t ts ih =>
-    intro hSafe hBorrowFree
-    -- Split by the head event because both the reducer and the
-    -- borrow-free predicate are defined by matching on the event.
-    cases t with
-    | deposit n =>
-        -- Borrow-free on a cons list gives a fact about the head and tail.
-        rcases hBorrowFree with ⟨_, hTailBorrowFree⟩
-        -- Reuse the IH on the tail starting from the updated state.
-        exact ih (deposit p n) (deposit_safe p n hSafe) hTailBorrowFree
-    | repay n =>
-        rcases hBorrowFree with ⟨_, hTailBorrowFree⟩
-        -- Same shape as deposit, but now use the earlier theorem that
-        -- repay preserves safety.
-        exact ih (repay p n) (repay_safe p n hSafe) hTailBorrowFree
-    | borrow n =>
-        -- Impossible: a borrow head contradicts `areBorrowFree`.
-        simp [areBorrowFree, isBorrowFree] at hBorrowFree
-
+  sorry
 
 theorem borrow_free_trace_debt_le_start (p: Position) (trace: List Event):
   areBorrowFree trace -> p.debt >= ((applyEvents p) trace).debt := by
-  induction trace generalizing p with
-  | nil => simp[areBorrowFree, applyEvents]
-  | cons t ts ih =>
-    intro hBorrowFree
-    cases t with
-    | deposit n =>
-      rcases hBorrowFree with ⟨_, hTailBorrowFree⟩
-      -- Deposit does not change debt, so the induction hypothesis on the tail
-      -- is already exactly the right result.
-      exact ih (deposit p n) hTailBorrowFree
-    | borrow n =>
-      -- Impossible branch: a head borrow contradicts the borrow-free predicate.
-      simp[areBorrowFree, isBorrowFree] at hBorrowFree
-    | repay n =>
-      rcases hBorrowFree with ⟨_, hTailBorrowFree⟩
-      -- The IH gives a bound from the repaid state through the tail:
-      --   (repay p n).debt >= (applyEvents (repay p n) ts).debt
-      have hTail : (repay p n).debt >= (applyEvents (repay p n) ts).debt :=
-        ih (repay p n) hTailBorrowFree
-      -- Session 1 already proved that repaying cannot increase debt:
-      --   p.debt >= (repay p n).debt
-      have hRepay : p.debt >= (repay p n).debt :=
-        repay_monotonicity p n
-      -- Chain those two inequalities to reach the final target.
-      exact Nat.le_trans hTail hRepay
+  sorry
 
--- sesh#5
---1
-def depositAmount : Event -> Nat :=
-  fun e: Event =>
-    match e with
-    | .deposit n => n
-    | .borrow _ => 0
-    | .repay _ => 0
 
-def totalDeposits : List Event -> Nat :=
-  fun es: List Event =>
-    match es with
-    | .nil => 0
-    | e :: es => depositAmount e + totalDeposits es
+/-! ## Session 5: trace summaries -/
 
---2
+-- 1
+-- Define: the amount an event deposits (zero for non-deposit events).
+def depositAmount : Event -> Nat := by
+  sorry
+
+-- Define: the total amount deposited across a trace.
+def totalDeposits : List Event -> Nat := by
+  sorry
+
+-- 2
 theorem totalDeposits_append (xs ys : List Event) :
   totalDeposits (xs ++ ys) = totalDeposits xs + totalDeposits ys := by
-  induction xs with
-  | nil => simp[totalDeposits]
-  | cons x xs ih =>
-    simp[totalDeposits, ih, Nat.add_assoc]
-    -- simp[totalDeposits] at |-
-    -- match x with
-    -- | .deposit n =>
-    --   simp[depositAmount]
-    --   rw [ih]
-    --   simp [Nat.add_assoc]
-    -- | .repay n
-    -- | .borrow n =>
-    --   simp[depositAmount]
-    --   exact ih
+  sorry
 
---3
-def isRepayFree : Event -> Prop :=
-  fun e: Event =>
-  match e with
-    | .repay _ => False
-    | _ => True
+-- 3
+-- Define: an event is repay-free when it is not a `repay`.
+def isRepayFree : Event -> Prop := by
+  sorry
 
-def areRepayFree : List Event -> Prop :=
-  fun es: List Event =>
-  match es with
-  | .nil => True
-  | e :: es => isRepayFree e /\ areRepayFree es
+-- Define: a trace is repay-free when every event in it is repay-free.
+def areRepayFree : List Event -> Prop := by
+  sorry
 
---4
+-- 4
 theorem repay_free_trace_collateral_eq_start_plus_totalDeposits
   (p : Position) (trace : List Event) :
   areRepayFree trace ->
   (applyEvents p trace).collateral = p.collateral + totalDeposits trace := by
-  induction trace generalizing p with
-  | nil => simp[applyEvents, totalDeposits]
-  | cons e es ih =>
-    intro hRepayFree
-    match e with
-    | .repay _ =>
-      simp[areRepayFree, isRepayFree] at hRepayFree
-    | .deposit n =>
-      simp_all![applyEvents, applyEvent, totalDeposits, depositAmount, deposit]
-      exact Nat.add_assoc p.collateral n (totalDeposits es)
-    | .borrow n =>
-      simp_all![applyEvents, applyEvent, borrow]
+  sorry
 
---5: Too Repetitive but i'm doing totalBorrows for ex. 6
-def borrowAmount : Event -> Nat :=
-  fun e: Event =>
-    match e with
-    | .borrow n => n
-    |  _ => 0
+-- 5
+-- Define: the amount an event borrows (zero for non-borrow events).
+def borrowAmount : Event -> Nat := by
+  sorry
 
-def totalBorrows : List Event -> Nat :=
-  fun es: List Event =>
-    match es with
-    | .nil => 0
-    | e :: es => borrowAmount e + totalBorrows es
+-- Define: the total amount borrowed across a trace.
+def totalBorrows : List Event -> Nat := by
+  sorry
 
-
---6
-def isBorrow (e: Event): Bool :=
-  match e with
-  | .borrow _ => True
-  | _ => False
+-- 6
+-- Define: an executable (`Bool`) check that an event is a `borrow`.
+def isBorrow (e: Event): Bool := by
+  sorry
 
 theorem trace_with_only_borrows (p: Position) (trace: List Event):
   trace.all isBorrow -> (applyEvents p trace).debt = p.debt + totalBorrows trace := by
-  induction trace generalizing p with
-  | nil => simp[applyEvents, totalBorrows]
-  | cons e es ih =>
-    intro hOnlyBorrows
-    match e with
-    | .deposit _
-    | .repay _ =>
-      simp![applyEvents] at hOnlyBorrows
-    | .borrow n =>
-      simp_all![isBorrow, borrow]
-      exact Nat.add_assoc p.debt n (totalBorrows es)
+  sorry

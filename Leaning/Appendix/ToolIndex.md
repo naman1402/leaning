@@ -4,7 +4,8 @@ This appendix is for durable indexing, not for spoon-feeding solutions.
 
 ## Current Baseline
 
-Already encountered in `Leaning/Basic.lean`:
+Shown in the worked examples at the top of `Leaning/Basic.lean`, or needed by
+Sessions 1–5 there:
 
 - `def`, `structure`, `inductive`
 - pattern matching and recursive definitions

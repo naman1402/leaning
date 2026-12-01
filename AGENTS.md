@@ -127,6 +127,16 @@ minimal non-solution example if useful.
   scope. Do not include unrelated user changes without calling them out.
 - Use the checkpoint state in [`MEMORY.md`](MEMORY.md) to decide whether a
   commit boundary is meaningful.
+- `origin` is the learner's fork (`naman1402/leaning`). The `upstream` remote
+  (`Suryansh-23/leaning`) is a read-only reference: never push to it and never
+  open pull requests against it. Pull requests target the fork's own `main`.
+
+## Reference Solutions
+
+- The original author's solved Units 0–5 are not in the working tree. They
+  live in `upstream` and in this fork's history at commit `7eb8492`.
+- Use them for tutor-side calibration and for comparison after the learner has
+  attempted an exercise. Do not surface them as a first resort.
 
 ## Skills
 

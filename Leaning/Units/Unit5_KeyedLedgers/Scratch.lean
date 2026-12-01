@@ -76,56 +76,56 @@ variable {Token : Type} [DecidableEq Token]
 -- Exercise 1.
 -- Add `amount` to token `t`.
 -- Think: update the current balance at `t` to `w t + amount`.
-noncomputable def deposit (w : Wallet Token) (t : Token) (amount : NNReal) : Wallet Token :=
-  w.update t (w t + amount)
+noncomputable def deposit (w : Wallet Token) (t : Token) (amount : NNReal) : Wallet Token := by
+  sorry
 
 -- Exercise 2.
 -- Reading the same key after deposit gives old balance plus amount.
 theorem get_deposit_self (w : Wallet Token) (t : Token) (amount : NNReal) :
     (deposit w t amount) t = w t + amount := by
-  simp[deposit]
+  sorry
 
 -- Exercise 3.
 -- Reading a different key after deposit gives the old balance.
 theorem get_deposit_diff (w : Wallet Token) (t t' : Token) (amount : NNReal) (h : t' ≠ t) :
     (deposit w t amount) t' = w t' := by
-  simp[deposit, Function.update, h]
+  sorry
 
 -- Exercise 4.
 -- Withdraw `amount` from token `t`.
 -- The proof argument records the economic precondition, even though NNReal
 -- subtraction is total. You may not need to use the proof yet.
-noncomputable def withdraw (w : Wallet Token) (t : Token) (amount : NNReal) (_h : amount ≤ w t) : Wallet Token :=
-  w.update t (w t - amount)
+noncomputable def withdraw (w : Wallet Token) (t : Token) (amount : NNReal) (_h : amount ≤ w t) : Wallet Token := by
+  sorry
 
 -- Exercise 5.
 -- Reading the same key after withdrawal gives old balance minus amount.
 theorem get_withdraw_self (w : Wallet Token) (t : Token) (amount : NNReal) (h : amount ≤ w t) :
     (withdraw w t amount h) t = w t - amount := by
-  simp[withdraw]
+  sorry
 
 -- Exercise 6.
 -- Reading a different key after withdrawal gives the old balance.
 theorem get_withdraw_diff (w : Wallet Token) (t t' : Token) (amount : NNReal) (h : amount ≤ w t) (hdiff : t' ≠ t) :
     (withdraw w t amount h) t' = w t' := by
-  simp[withdraw, Function.update, hdiff]
+  sorry
 
 -- Exercise 7.
 -- Drain token `t`, setting its balance to zero.
-noncomputable def drain (w : Wallet Token) (t : Token) : Wallet Token :=
-  w.update t 0
+noncomputable def drain (w : Wallet Token) (t : Token) : Wallet Token := by
+  sorry
 
 -- Exercise 8.
 -- Reading the drained key gives zero.
 theorem get_drain_self (w : Wallet Token) (t : Token) :
     (drain w t) t = 0 := by
-  simp[drain]
+  sorry
 
 -- Exercise 9.
 -- Reading any other key after drain gives the old balance.
 theorem get_drain_diff (w : Wallet Token) (t t' : Token) (h : t' ≠ t) :
     (drain w t) t' = w t' := by
-  simp[drain, Function.update, h]
+  sorry
 
 -- Exercise 10.
 -- Stretch: updates at distinct tokens commute for deposits.
@@ -133,12 +133,7 @@ theorem get_drain_diff (w : Wallet Token) (t t' : Token) (h : t' ≠ t) :
 theorem deposit_comm_diff (w : Wallet Token) (t0 t1 : Token) (x0 x1 : NNReal) (h : t0 ≠ t1) :
     deposit (deposit w t0 x0) t1 x1 =
       deposit (deposit w t1 x1) t0 x0 := by
-  ext t
-  by_cases ht0 : t = t0
-  ·  simp[deposit, ht0, h]
-  · by_cases ht1 : t = t1
-    · simp_all[deposit]
-    · simp[deposit, ht0, ht1]
+  sorry
 
 /-!
 ## Session 17: wallet worth and sum decomposition
@@ -190,23 +185,20 @@ stuck. First try the named Finsupp lemma. If the direction is opposite, use
 -- Exercise 11.
 -- Define wallet worth under an external price function.
 -- `price t` is the value of one unit of token `t`.
-noncomputable def worth (w : Wallet Token) (price : Token → NNReal) : NNReal :=
-  w.sum fun t x => (x * price t)
+noncomputable def worth (w : Wallet Token) (price : Token → NNReal) : NNReal := by
+  sorry
 
 -- Exercise 12.
 -- Local bridge: updating a token to zero is the same as erasing it.
 theorem update_zero_eq_erase (w : Wallet Token) (t : Token) :
     w.update t 0 = w.erase t := by
-    ext t'
-    by_cases h : t = t'
-    · simp[Finsupp.update, Finsupp.erase, h]
-    · simp[Finsupp.update, Finsupp.erase, Function.update]
+  sorry
 
 -- Exercise 13.
 -- Drain is just erase, by the bridge above.
 theorem drain_eq_erase (w : Wallet Token) (t : Token) :
     drain w t = w.erase t := by
-  simp[drain, Finsupp.erase, update_zero_eq_erase w t]
+  sorry
 
 -- Exercise 14.
 -- A drained wallet has zero balance at the drained token as an erase fact.
@@ -214,39 +206,21 @@ theorem drain_eq_erase (w : Wallet Token) (t : Token) :
 omit [DecidableEq Token] in
 theorem erase_get_self (w : Wallet Token) (t : Token) :
     (w.erase t) t = 0 := by
-  simp[Finsupp.erase]
+  sorry
 
 -- Exercise 15.
 -- Worth decomposition: total worth is worth after draining token `t`, plus the
 -- contribution of token `t`.
 theorem worth_destruct (w : Wallet Token) (price : Token → NNReal) (t : Token) :
     worth w price = worth (drain w t) price + w t * price t := by
-  rw[drain_eq_erase]
-  unfold worth
-  rw[add_comm]
-  have hterm : w t * price t = (fun t (x : NNReal) => x * price t) t (w t) := by
-    simp
-  -- before: (Finsupp.sum w fun t x ↦ x * price t)
-  -- = w t * price t + (Finsupp.erase t w).sum fun t x ↦ x * price t
-  rw[hterm]
-  -- after: (Finsupp.sum w fun t x ↦ x * price t)
-  -- = (fun t x ↦ x * price t) t (w t) + (Finsupp.erase t w).sum fun t x ↦ x * price t
-  rw [Finsupp.add_sum_erase' w t (fun t (x : NNReal) => x * price t)]
-  simp
+  sorry
 
 -- Exercise 16.
 -- Deposit increases worth by exactly `amount * price t`.
 -- This is the first aggregate effect theorem.
 theorem worth_deposit (w : Wallet Token) (price : Token → NNReal) (t : Token) (amount : NNReal) :
     worth (deposit w t amount) price = worth w price + amount * price t := by
-    rw[worth_destruct]
-    rw[get_deposit_self]
-    simp[deposit, drain]
-    ring_nf
-    rw[worth_destruct w price t]
-    simp[drain]
-    rw[<-add_assoc]
-    ring_nf
+  sorry
 
 -- Exercise 17.
 -- If a withdrawal is allowed, worth decreases by exactly `amount * price t`.
@@ -254,15 +228,7 @@ theorem worth_deposit (w : Wallet Token) (price : Token → NNReal) (t : Token) 
 -- the economic contract.
 theorem worth_withdraw (w : Wallet Token) (price : Token → NNReal) (t : Token) (amount : NNReal) (h : amount ≤ w t) :
     worth (withdraw w t amount h) price + amount * price t = worth w price := by
-  rw[worth_destruct]
-  rw[get_withdraw_self]
-  have h1 : (w.withdraw t amount h).drain t = w.drain t := by simp[withdraw, drain]
-  simp[h1]
-  simp[worth_destruct w price t]
-  rw[tsub_mul]
-  rw[add_assoc]
-  rw[tsub_add_cancel_of_le]
-  nlinarith
+  sorry
 
 end Wallet
 

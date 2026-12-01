@@ -4,14 +4,14 @@ Purpose:
 - move from local transitions to reducers and execution semantics
 - prove append/compositionality and summary-vs-execution laws
 
-Current migration target:
-- `Event`, `applyEvent`, `applyEvents`, borrow-free/repay-free traces, and
-  trace summary material from `Basic.lean`
+Where the work happens:
+- Sessions 3–5 in `Leaning/Basic.lean`
+  (`Event`, `applyEvent`, `applyEvents`, borrow-free/repay-free traces, and
+  trace summaries)
 
 Current curated status:
-- `Core.lean` now provides a namespaced curated mirror of the trace and summary
-  material
-- `Basic.lean` remains the live scratch/reference source
+- `Core.lean` is an empty stub; it is populated from `Basic.lean` when the
+  unit is closed out
 
 What this unit should teach:
 - why reducers compose

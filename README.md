@@ -1,6 +1,6 @@
 # Leaning
 
-Hands-on Lean 4 learning workspace for a strong protocol/DeFi engineer.
+Hands-on Lean 4 learning workspace with a protocol/DeFi-shaped curriculum.
 
 This repo is being structured as a small book:
 
@@ -136,8 +136,14 @@ This book follows a mixed spiral progression:
 
 ## Current State
 
-- `Leaning/Basic.lean` contains the live progression to date.
-- A snapshot was preserved at
-  [`Leaning/Appendix/BasicHistory.lean`](Leaning/Appendix/BasicHistory.lean).
-- The units are now scaffolded so the book can evolve without flattening all
-  work into one file.
+This is a fork of [`Suryansh-23/leaning`](https://github.com/Suryansh-23/leaning),
+reset for a new learner.
+
+- Every solved exercise in Units 0–5 is back to `sorry`; statements, hints,
+  and session notes are kept.
+- `Leaning/Basic.lean` is the exercise sheet for Units 0–1.
+  `Leaning/Units/Unit{2..5}_*/Scratch.lean` are the sheets for Units 2–5.
+- All `Core.lean` files are empty stubs until a unit is closed out.
+- Units 6–10 have no exercises yet; the tutor scaffolds them on arrival.
+- The original solutions are in the upstream repo and in this fork's history
+  at commit `7eb8492`.

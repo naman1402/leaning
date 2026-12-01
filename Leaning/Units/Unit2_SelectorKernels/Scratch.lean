@@ -66,26 +66,16 @@ selector step.
 
 theorem betterQuote_keeps_left_when_right_invalid (a b : Quote) :
   b.valid = false -> betterQuote a b = a := by
-  intro hBNotValid
-  simp[hBNotValid, betterQuote]
+  sorry
 
 
 theorem betterQuote_takes_right_when_valid_and_not_worse (a b : Quote) :
   b.valid = true -> a.output <= b.output -> betterQuote a b = b := by
-  intro hBValid hBBetterOutput
-  simp[hBValid, hBBetterOutput, betterQuote]
+  sorry
 
 theorem betterQuote_valid_if_left_valid (a b : Quote) :
   isValidQuote a -> isValidQuote (betterQuote a b) := by
-  intro hAValid
-  by_cases hBValid: b.valid = true
-  . simp[betterQuote, isValidQuote] at |-
-    by_cases hBBetterQuote: a.output <= b.output
-    . simp[hBValid, hBBetterQuote]
-    . simp[hBBetterQuote]
-      exact hAValid
-  . simp[hBValid, betterQuote, isValidQuote] at |-
-    exact hAValid
+  sorry
 
 /-!
 ## Next: lift the local selector fact to the whole list
@@ -105,13 +95,7 @@ because the recursive call changes it.
 
 theorem selectBestQuote_valid_if_fallback_valid (quotes : List Quote) (fallback : Quote) :
   isValidQuote fallback -> isValidQuote (selectBestQuote quotes fallback) := by
-  induction quotes generalizing fallback with
-  | nil => simp[selectBestQuote]
-  | cons q qs ih =>
-    intro hFallbackValid
-    simp[selectBestQuote]
-    apply ih
-    exact betterQuote_valid_if_left_valid fallback q hFallbackValid
+  sorry
 
 /-!
 ## Session 7: score monotonicity for selectors
@@ -126,34 +110,19 @@ and the third asks you to combine the validity and score contracts.
 
 theorem betterQuote_output_ge_left (a b : Quote) :
   a.output <= (betterQuote a b).output := by
-  simp[betterQuote]
-  by_cases h1: a.output <= b.output
-  . simp[h1]
-    by_cases h2: b.valid = true
-    . simp[h1, h2]
-    . simp[h2]
-  . simp[h1]
+  sorry
 
 
 theorem selectBestQuote_output_ge_fallback (quotes : List Quote) (fallback : Quote) :
   fallback.output <= (selectBestQuote quotes fallback).output := by
-  induction quotes generalizing fallback with
-  | nil => simp[selectBestQuote]
-  | cons q qs ih =>
-    simp[selectBestQuote] at |-
-    have hStep := betterQuote_output_ge_left fallback q
-    have hTail := ih (betterQuote fallback q)
-    exact Nat.le_trans hStep hTail
+  sorry
 
 
 theorem selectBestQuote_valid_and_output_ge_fallback (quotes : List Quote) (fallback : Quote) :
   isValidQuote fallback ->
     isValidQuote (selectBestQuote quotes fallback) /\
       fallback.output <= (selectBestQuote quotes fallback).output := by
-  intro hFallbackValid
-  constructor
-  · exact selectBestQuote_valid_if_fallback_valid quotes fallback hFallbackValid
-  · exact selectBestQuote_output_ge_fallback quotes fallback
+  sorry
 
 /-!
 ## Session 8: provenance and candidate membership
@@ -176,69 +145,38 @@ high-level contract.
 
 -- Definition exercise: replace `False` with the intended membership spec.
 -- The result should say that `q` is either the fallback or one of the candidates.
-def isFromCandidates (q fallback : Quote) (quotes : List Quote) : Prop :=
-  q = fallback \/ q ∈ quotes
+def isFromCandidates (_q _fallback : Quote) (_quotes : List Quote) : Prop :=
+  False
 
 theorem fallback_isFromCandidates (fallback : Quote) (quotes : List Quote) :
   isFromCandidates fallback fallback quotes := by
-  simp[isFromCandidates]
+  sorry
 
 theorem betterQuote_eq_left_or_right (a b : Quote) :
   betterQuote a b = a \/ betterQuote a b = b := by
-  by_cases h: b.valid && a.output <= b.output
-  . simp[h, betterQuote]
-  . simp[h, betterQuote]
+  sorry
 
 
 theorem betterQuote_mem_pair (a b : Quote) :
   betterQuote a b ∈ [a, b] := by
-  simp[betterQuote_eq_left_or_right a b]
+  sorry
 
 theorem selectBestQuote_eq_fallback_or_mem (quotes : List Quote) (fallback : Quote) :
   selectBestQuote quotes fallback = fallback \/
     selectBestQuote quotes fallback ∈ quotes := by
-  induction quotes generalizing fallback with
-  | nil => simp[selectBestQuote]
-  | cons q qs ih =>
-    simp [selectBestQuote]
-    have hTail := ih (betterQuote fallback q)
-    rcases hTail with hEqStep | hInQs
-    · have hStep := betterQuote_eq_left_or_right fallback q
-      rcases hStep with hStepFallback | hStepQ
-      · left
-        exact Eq.trans hEqStep hStepFallback
-      · right
-        left
-        exact Eq.trans hEqStep hStepQ
-    · right
-      right
-      exact hInQs
+  sorry
 
 
 theorem selectBestQuote_mem_fallback_cons (quotes : List Quote) (fallback : Quote) :
   selectBestQuote quotes fallback ∈ fallback :: quotes := by
-  simp[selectBestQuote_eq_fallback_or_mem quotes fallback]
+  sorry
 
 theorem selectBestQuote_basic_contract (quotes : List Quote) (fallback : Quote) :
   isValidQuote fallback ->
     isValidQuote (selectBestQuote quotes fallback) /\
       fallback.output <= (selectBestQuote quotes fallback).output /\
         isFromCandidates (selectBestQuote quotes fallback) fallback quotes := by
-  -- -- intro igh
-  -- induction quotes generalizing fallback with
-  -- -- | nil => simp![selectBestQuote, isValidQuote, isFromCandidates, igh]
-  -- | nil => simp[selectBestQuote, isValidQuote, isFromCandidates]
-  -- | cons q qs ih =>
-  --   simp[selectBestQuote]
-  --   have h := ih (betterQuote fallback q)
-  --   have hBQV := betterQuote_valid_if_left_valid fallback q
-  intro hFallbackValid
-  constructor
-  · exact selectBestQuote_valid_if_fallback_valid quotes fallback hFallbackValid
-  · constructor
-    · exact selectBestQuote_output_ge_fallback quotes fallback
-    · simpa [isFromCandidates] using
-        selectBestQuote_eq_fallback_or_mem quotes fallback
+  sorry
 
 /-!
 ## Session 9: global optimality over valid candidates
@@ -254,60 +192,31 @@ the result over list membership.
 
 -- Definition exercise: replace `False` with the intended dominance spec.
 -- It should mean: every valid `candidate` has output no greater than `selected`.
-def dominatesValidCandidate (selected candidate : Quote) : Prop :=
-  isValidQuote candidate -> candidate.output <= selected.output
+def dominatesValidCandidate (_selected _candidate : Quote) : Prop :=
+  False
 
 theorem betterQuote_dominates_right (a b : Quote) :
   dominatesValidCandidate (betterQuote a b) b := by
-  simp[dominatesValidCandidate, isValidQuote]
-  intro hBValid
-  simp[betterQuote]
-  simp[hBValid] at |-
-  by_cases h: a.output <= b.output
-  . simp[h]
-  . simp[h]
-    exact Nat.le_of_not_le h
+  sorry
 
 theorem selectBestQuote_preserves_dominance (quotes : List Quote) (selected candidate : Quote) :
   dominatesValidCandidate selected candidate ->
     dominatesValidCandidate (selectBestQuote quotes selected) candidate := by
-  simp[dominatesValidCandidate]
-  intro ih
-  intro hValid
-  have hSOGF := selectBestQuote_output_ge_fallback quotes selected
-  have hOut := ih hValid
-  exact Nat.le_trans hOut hSOGF
+  sorry
 
 theorem selectBestQuote_dominates_member (quotes : List Quote) (fallback candidate : Quote) :
   candidate ∈ quotes ->
     dominatesValidCandidate (selectBestQuote quotes fallback) candidate := by
-  induction quotes generalizing fallback with
-  | nil => simp[selectBestQuote]
-  | cons q qs ih =>
-    intro hMem
-    simp at hMem
-    rcases hMem with hHead | hTail
-    . simp[selectBestQuote]
-      simp[hHead, betterQuote_dominates_right fallback q, selectBestQuote_preserves_dominance qs (betterQuote fallback q) q]
-    . simp[selectBestQuote]
-      have h := ih (betterQuote fallback q)
-      simp[hTail, h]
+  sorry
 
 theorem selectBestQuote_dominates_fallback (quotes : List Quote) (fallback : Quote) :
   dominatesValidCandidate (selectBestQuote quotes fallback) fallback := by
-  simp[dominatesValidCandidate]
-  intro hFValid
-  exact selectBestQuote_output_ge_fallback quotes fallback
+  sorry
 
 theorem selectBestQuote_optimal_for_allowed_candidates (quotes : List Quote) (fallback candidate : Quote) :
   candidate ∈ fallback :: quotes ->
     dominatesValidCandidate (selectBestQuote quotes fallback) candidate := by
-  intro hMem
-  simp at hMem
-  rcases hMem with hIsFallback | hInQuotes
-  . simp[hIsFallback] at |-
-    exact selectBestQuote_dominates_fallback quotes fallback
-  . simp[hInQuotes, selectBestQuote_dominates_member quotes fallback candidate]
+  sorry
 
 
 theorem selectBestQuote_full_contract (quotes : List Quote) (fallback : Quote) :
@@ -317,13 +226,7 @@ theorem selectBestQuote_full_contract (quotes : List Quote) (fallback : Quote) :
         ∀ candidate,
           candidate ∈ fallback :: quotes ->
             dominatesValidCandidate (selectBestQuote quotes fallback) candidate := by
-  intro hFallbackValid
-  constructor
-  . simp[hFallbackValid, selectBestQuote_valid_if_fallback_valid quotes fallback]
-  . constructor
-    . simpa [isFromCandidates] using
-        selectBestQuote_eq_fallback_or_mem quotes fallback
-    . exact selectBestQuote_optimal_for_allowed_candidates quotes fallback
+  sorry
 
 /-!
 ## Session 10: Unit 2 Closeout — Tie Behavior and All-Invalid Case
@@ -345,9 +248,7 @@ right-bias means for a real routing scenario.
 -- When b is valid and the output values are equal, betterQuote picks b.
 theorem betterQuote_tie_takes_right (a b : Quote) :
   b.valid = true -> a.output = b.output -> betterQuote a b = b := by
-  intro hValidB
-  intro hEqualOutput
-  simp[hValidB, hEqualOutput, betterQuote]
+  sorry
 
 -- Exercise 2.
 -- Prove that when no candidate in the list is valid, the fallback is returned.
@@ -357,12 +258,7 @@ theorem betterQuote_tie_takes_right (a b : Quote) :
 theorem selectBestQuote_fallback_when_no_valid (quotes : List Quote) (fallback : Quote) :
   (∀ q ∈ quotes, q.valid = false) ->
     selectBestQuote quotes fallback = fallback := by
-  induction quotes generalizing fallback with
-  | nil =>
-    simp[selectBestQuote]
-  | cons q qs ih =>
-    intro hInvalidQ
-    simp_all[selectBestQuote, betterQuote_keeps_left_when_right_invalid]
+  sorry
 
 /-!
 ### Order Sensitivity Check

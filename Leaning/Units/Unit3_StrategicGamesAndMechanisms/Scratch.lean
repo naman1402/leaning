@@ -35,20 +35,20 @@ You know what these mean from game theory. Write the Lean definitions.
 -- for every opponent action in `g.actions2`, playing `a` yields at least as
 -- much utility as playing `b`.
 def weaklyDominates (g : TwoPlayerGame) (a b : Nat) : Prop :=
-  ∀ a2 ∈ g.actions2, g.u1 a a2 >= g.u1 b a2
+  sorry
 
 -- Exercise 2.
 -- `a1` is a best response to `a2` for player 1:
 -- `a1` is in the action set and no available alternative does strictly better
 -- against `a2`.
 def isBestResponse1 (g : TwoPlayerGame) (a1 a2 : Nat) : Prop :=
-  a1 ∈ g.actions1 /\ a2 ∈ g.actions2 /\ ∀ a1' ∈ g.actions1, g.u1 a1 a2 >= g.u1 a1' a2
+  sorry
 
 -- Exercise 3.
 -- Weak dominance is reflexive.
 theorem weaklyDominates_refl (g : TwoPlayerGame) (a : Nat) :
   weaklyDominates g a a := by
-  simp[weaklyDominates]
+  sorry
 
 -- Exercise 4.
 -- Weak dominance is transitive.
@@ -58,12 +58,7 @@ theorem weaklyDominates_refl (g : TwoPlayerGame) (a : Nat) :
 -- directly from hypotheses, no lemma names needed.
 theorem weaklyDominates_trans (g : TwoPlayerGame) (a b c : Nat) :
   weaklyDominates g a b → weaklyDominates g b c → weaklyDominates g a c := by
-  intro h1 h2 someA2 hMem
-  have h1 := h1 someA2
-  have h2 := h2 someA2
-  simp[hMem] at h1
-  simp[hMem] at h2
-  omega
+  sorry
 
 -- Exercise 5.
 -- A weakly dominant strategy is a best response against any opponent action.
@@ -79,13 +74,7 @@ theorem dominantStrategy_isBestResponse (g : TwoPlayerGame)
     (hMem2 : a2 ∈ g.actions2)
     (hDom : ∀ a1' ∈ g.actions1, weaklyDominates g a1 a1') :
     isBestResponse1 g a1 a2 := by
-  simp[weaklyDominates] at hDom
-  simp[isBestResponse1]
-  constructor
-  · exact hMem1
-  · constructor
-    · exact hMem2
-    · simp_all![isBestResponse1, hMem1, hMem2]
+  sorry
 
 /-!
 ### Concrete example: Prisoner's Dilemma
@@ -141,54 +130,55 @@ small concrete game.
 -- Defect weakly dominates cooperate for player 1 in the concrete game.
 theorem prisonersDilemma_defect_weaklyDominates_cooperate :
   weaklyDominates prisonersDilemma 1 0 := by
-  simp[prisonersDilemma, weaklyDominates]
+  sorry
 
 -- Exercise 2.
 -- Defect is a best response to cooperate.
 theorem prisonersDilemma_defect_bestResponse_to_cooperate :
   isBestResponse1 prisonersDilemma 1 0 := by
-  simp[prisonersDilemma, isBestResponse1]
+  sorry
 
 -- Exercise 3.
 -- Defect is a best response to defect.
 theorem prisonersDilemma_defect_bestResponse_to_defect :
   isBestResponse1 prisonersDilemma 1 1 := by
-  simp[prisonersDilemma, isBestResponse1]
+  sorry
 
 -- Exercise 4.
 -- Executable checker: all actions in `opponentActions` satisfy the payoff
 -- comparison for player 1.
 def weaklyDominatesBool
-    (g : TwoPlayerGame) (opponentActions : List Nat) (a b : Nat) : Bool :=
-  opponentActions.all fun a2 => g.u1 a a2 >= g.u1 b a2
+    (_g : TwoPlayerGame) (_opponentActions : List Nat) (_a _b : Nat) : Bool :=
+  false
 
 -- Exercise 5.
 -- Executable checker: `a1` is an available action, `a2` is an available
 -- opponent action, and no available player-1 action beats `a1` against `a2`.
-def isBestResponse1Bool (g : TwoPlayerGame) (a1 a2 : Nat) : Bool :=
-  a1 ∈ g.actions1 ∧ a2 ∈ g.actions2 ∧ ∀ a1' ∈ g.actions1, g.u1 a1' a2 <= g.u1 a1 a2
+def isBestResponse1Bool
+    (_g : TwoPlayerGame) (_a1 _a2 : Nat) : Bool :=
+  false
 
 -- Exercise 6.
 -- The executable dominance checker succeeds on the Prisoner's Dilemma example.
 theorem prisonersDilemma_defect_weaklyDominates_cooperate_bool :
   weaklyDominatesBool prisonersDilemma prisonersDilemma.actions2 1 0 = true := by
-  simp[prisonersDilemma, weaklyDominatesBool]
+  sorry
 
 -- Exercise 7.
 -- The executable dominance checker rejects the reverse dominance claim.
 theorem prisonersDilemma_cooperate_not_weaklyDominates_defect_bool :
   weaklyDominatesBool prisonersDilemma prisonersDilemma.actions2 0 1 = false := by
-  simp[prisonersDilemma, weaklyDominatesBool]
+  sorry
 
 -- Exercise 8.
 -- The executable best-response checker succeeds on both opponent actions.
 theorem prisonersDilemma_defect_bestResponse_to_cooperate_bool :
   isBestResponse1Bool prisonersDilemma 1 0 = true := by
-  simp[prisonersDilemma, isBestResponse1Bool]
+  sorry
 
 theorem prisonersDilemma_defect_bestResponse_to_defect_bool :
   isBestResponse1Bool prisonersDilemma 1 1 = true := by
-  simp[prisonersDilemma, isBestResponse1Bool]
+  sorry
 
 -- Use these while developing the Bool definitions.
 #eval weaklyDominatesBool prisonersDilemma prisonersDilemma.actions2 1 0
@@ -240,7 +230,7 @@ theorem secondPriceUtility_same_when_both_win
     (hAltWins : winsSecondPrice alternative bid2) :
     secondPriceUtility value truthful bid2 =
       secondPriceUtility value alternative bid2 := by
-  simp[secondPriceUtility, hTruthWins, hAltWins]
+  sorry
 
 -- Exercise 2.
 -- If neither report wins, both utilities are zero.
@@ -250,7 +240,7 @@ theorem secondPriceUtility_same_when_both_lose
     (hAltLoses : ¬ winsSecondPrice alternative bid2) :
     secondPriceUtility value truthful bid2 =
       secondPriceUtility value alternative bid2 := by
-  simp[secondPriceUtility, hTruthLoses, hAltLoses]
+  sorry
 
 -- Exercise 3.
 -- If truthful bidding wins but an alternative loses, truthful utility is
@@ -261,10 +251,7 @@ theorem truthful_win_alt_lose_nonnegative
     (hAltLoses : ¬ winsSecondPrice alternative bid2) :
     secondPriceUtility value value bid2 >=
       secondPriceUtility value alternative bid2 := by
-  simp[secondPriceUtility, hAltLoses]
-  simp[hTruthWins]
-  simp[winsSecondPrice] at hTruthWins
-  exact hTruthWins
+  sorry
 
 -- Exercise 4.
 -- The dangerous-looking case is overbidding: the alternative wins while the
@@ -276,9 +263,7 @@ theorem truthful_lose_alt_win_nonpositive
     (hAltWins : winsSecondPrice alternative bid2) :
     secondPriceUtility value value bid2 >=
       secondPriceUtility value alternative bid2 := by
-  simp[winsSecondPrice] at hTruthLoses hAltWins
-  simp[secondPriceUtility, winsSecondPrice, hAltWins]
-  omega
+  sorry
 
 -- Exercise 5.
 -- Main theorem: truthful reporting weakly dominates any alternative report in
@@ -286,10 +271,6 @@ theorem truthful_lose_alt_win_nonpositive
 theorem truthful_secondPrice_weaklyDominates
     (value alternative : Nat) :
     reportWeaklyDominates value value alternative := by
-  simp[reportWeaklyDominates, secondPriceUtility, winsSecondPrice]
-  intro someBid2
-  by_cases h: someBid2 <= alternative && someBid2 <= value
-  · omega
-  · omega
+  sorry
 
 end Unit3.StrategicGames
