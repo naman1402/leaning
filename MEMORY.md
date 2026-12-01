@@ -91,8 +91,13 @@ Date:
 - 2026-12-01
 
 What was verified:
-- nothing yet: the reset files were not compile-checked at commit time because
-  the Lean toolchain was still installing on this machine
+- `Leaning/Basic.lean` checks with Lean 4.30.0-rc2: no errors, 44 intended
+  `sorry` warnings
+- `Leaning/Units/Unit2_SelectorKernels/Scratch.lean` checks: no errors, 21
+  intended `sorry` warnings
+- NOT yet checked: the Unit 3, 4, and 5 `Scratch.lean` files and a full
+  `lake build`. They need mathlib, whose cache was still downloading. Check
+  them before the learner reaches Unit 3
 
 What was established:
 - fork `naman1402/leaning` created from `Suryansh-23/leaning`
@@ -226,9 +231,10 @@ Tutor actions:
   and the Unit 0–1 READMEs
 
 Validation / tests:
-- not compile-checked at commit time; Lean was not yet installed here.
-  Check with `~/.elan/bin/lake build` and by running Lean on each
-  `Scratch.lean` before the first session
+- ran the toolchain's `lean` directly on `Leaning/Basic.lean` and the Unit 2
+  `Scratch.lean`: both compile with only `sorry` warnings
+- Unit 3–5 `Scratch.lean` files and `lake build` not yet checked (mathlib
+  cache still downloading)
 
 Learner response / behavior:
 - asked directly whether the repo can be used to learn Lean and how to start
