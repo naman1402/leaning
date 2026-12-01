@@ -14,8 +14,8 @@ Current unit:
 - Unit 0: Proof Workflow
 
 Current sub-unit / frontier:
-- Session 1 next: `repay` and its postconditions in `Leaning/Basic.lean`
-- nothing has been attempted yet by the current learner
+- Session 1 in progress: `repay` and its postconditions in
+  `Leaning/Basic.lean` (handed over 2026-12-01, not yet reviewed)
 
 Last solid checkpoint:
 - none yet for this learner; the repo was reset to an unsolved state on
@@ -91,13 +91,15 @@ Date:
 - 2026-12-01
 
 What was verified:
-- `Leaning/Basic.lean` checks with Lean 4.30.0-rc2: no errors, 44 intended
-  `sorry` warnings
-- `Leaning/Units/Unit2_SelectorKernels/Scratch.lean` checks: no errors, 21
-  intended `sorry` warnings
-- NOT yet checked: the Unit 3, 4, and 5 `Scratch.lean` files and a full
-  `lake build`. They need mathlib, whose cache was still downloading. Check
-  them before the learner reaches Unit 3
+- all checks with Lean 4.30.0-rc2 and mathlib `v4.30.0-rc2`; no errors, only
+  the intended `sorry` warnings
+- `Leaning/Basic.lean`: 44 `sorry` warnings
+- `Leaning/Units/Unit2_SelectorKernels/Scratch.lean`: 21
+- `Leaning/Units/Unit3_StrategicGamesAndMechanisms/Scratch.lean`: 17
+- `Leaning/Units/Unit4_ArithmeticAndBounds/Scratch.lean`: 12
+- `Leaning/Units/Unit5_KeyedLedgers/Scratch.lean`: 27 (needs
+  `lake build` first, because it imports the Unit 4 `Core.lean`)
+- `~/.elan/bin/lake build` completes successfully
 
 What was established:
 - fork `naman1402/leaning` created from `Suryansh-23/leaning`
@@ -108,8 +110,8 @@ What was established:
 - learner state in this file reset for a new learner
 
 Next intended move:
-- run the first tutoring session: calibrate the learner's background and
-  goals, then hand over Unit 0 Session 1 with a prerequisite roundup
+- review the learner's Session 1 attempt; background questions (languages
+  used, DeFi familiarity) were asked and are still unanswered
 
 ## Stable Profile
 
@@ -231,10 +233,9 @@ Tutor actions:
   and the Unit 0–1 READMEs
 
 Validation / tests:
-- ran the toolchain's `lean` directly on `Leaning/Basic.lean` and the Unit 2
-  `Scratch.lean`: both compile with only `sorry` warnings
-- Unit 3–5 `Scratch.lean` files and `lake build` not yet checked (mathlib
-  cache still downloading)
+- every reset exercise sheet (`Leaning/Basic.lean` and the Unit 2–5
+  `Scratch.lean` files) compiles with only `sorry` warnings
+- `~/.elan/bin/lake build` completes successfully
 
 Learner response / behavior:
 - asked directly whether the repo can be used to learn Lean and how to start
@@ -247,8 +248,10 @@ Tutor analysis:
   check both early
 
 Checkpoint result:
-- clean unsolved state on branch `reset/fresh-learner`, proposed to the fork's
+- clean unsolved state merged into the fork's `main` (PR #1, squash commit
+  `73db5a2`); work continues directly on `main`
   `main` by pull request
 
 Next move:
-- merge the reset PR, then start Unit 0 Session 1 with a prerequisite roundup
+- Unit 0 Session 1 was handed over with a prerequisite roundup on 2026-12-01;
+  wait for the learner's attempt, then review
